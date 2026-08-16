@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MakeMyPortfolio — Create Your Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --pink:#f7839f;
+    --pink-dark:#e96887;
+    --pink-light:#ffe8ef;
+    --pink-soft:#fff5f8;
+    --rose:#ffd1dc;
+    --text:#33272c;
+    --muted:#8d7d83;
+    --white:#ffffff;
+    --border:#f5dce3;
+    --shadow:0 18px 50px rgba(190,91,119,.15);
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%,#fff 0,transparent 25%),
+        radial-gradient(circle at 90% 90%,#ffdce6 0,transparent 30%),
+        linear-gradient(135deg,#fff0f5,#ffdce6,#fff4f7);
+    min-height:100vh;
+    color:var(--text);
+    padding:25px 15px 50px;
+}
+
+/* MAIN */
+
+.container{
+    width:100%;
+    max-width:1050px;
+    margin:auto;
+}
+
+.app{
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:32px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+/* HEADER */
+
+.header{
+    text-align:center;
+    padding:42px 25px 30px;
+}
+
+.logo{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    background:var(--pink-light);
+    color:var(--pink-dark);
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.logo-dot{
+    width:8px;
+    height:8px;
+    background:var(--pink);
+    border-radius:50%;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:42px;
+    line-height:1.1;
+    color:var(--text);
+}
+
+h1 span{
+    color:var(--pink);
+}
+
+.subtitle{
+    color:var(--muted);
+    margin:12px auto 0;
+    max-width:520px;
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* CONTENT */
+
+.content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    padding:0 25px 30px;
+}
+
+.panel{
+    background:rgba(255,255,255,.92);
+    border:1px solid var(--border);
+    border-radius:25px;
+    padding:25px;
+}
+
+.panel-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.panel-number{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:var(--pink-light);
+    color:var(--pink-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:700;
+}
+
+.panel-title h2{
+    font-size:17px;
+}
+
+.section-note{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:-13px;
+    margin-bottom:18px;
+}
+
+/* FORM */
+
+.field{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    color:#6f5c63;
+    margin:0 0 6px 3px;
+}
+
+input,
+textarea{
+    width:100%;
+    border:1.5px solid var(--border);
+    background:#fff;
+    color:var(--text);
+    outline:none;
+    border-radius:13px;
+    padding:12px 14px;
+    font-family:inherit;
+    font-size:13px;
+    transition:.25s;
+}
+
+input:focus,
+textarea:focus{
+    border-color:var(--pink);
+    box-shadow:0 0 0 4px rgba(247,131,159,.12);
+}
+
+textarea{
+    min-height:95px;
+    resize:vertical;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#b7a9ae;
+}
+
+/* PHOTO UPLOAD */
+
+.photo-upload{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:var(--pink-soft);
+    border:1.5px dashed #f3b6c6;
+    padding:15px;
+    border-radius:17px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.photo-upload:hover{
+    background:var(--pink-light);
+}
+
+.photo-preview{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid white;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    background:#ffe8ef;
+}
+
+.upload-text strong{
+    display:block;
+    font-size:13px;
+    margin-bottom:3px;
+}
+
+.upload-text span{
+    font-size:10px;
+    color:var(--muted);
+}
+
+#photoInput{
+    display:none;
+}
+
+/* SKILLS */
+
+.skills-input-row{
+    display:flex;
+    gap:8px;
+}
+
+.skills-input-row input{
+    flex:1;
+}
+
+.small-btn{
+    border:0;
+    background:var(--pink-light);
+    color:var(--pink-dark);
+    padding:0 15px;
+    border-radius:13px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.skills-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:10px;
+}
+
+.skill-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--pink-light);
+    color:var(--pink-dark);
+    border:1px solid var(--rose);
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.skill-remove{
+    cursor:pointer;
+    font-size:13px;
+    opacity:.7;
+}
+
+/* BUTTON */
+
+.generate{
+    width:100%;
+    border:0;
+    padding:15px;
+    border-radius:15px;
+    background:linear-gradient(135deg,var(--pink),#ff9fb6);
+    color:white;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(247,131,159,.35);
+    transition:.2s;
+    margin-top:7px;
+}
+
+.generate:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px rgba(247,131,159,.4);
+}
+
+.generate:active{
+    transform:scale(.98);
+}
+
+/* PREVIEW */
+
+.preview-wrapper{
+    min-height:400px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.empty-preview{
+    text-align:center;
+    color:var(--muted);
+    padding:30px;
+}
+
+.empty-circle{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:var(--pink-light);
+    margin:0 auto 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--pink);
+    font-size:25px;
+}
+
+.empty-preview h3{
+    font-size:16px;
+    color:var(--text);
+    margin-bottom:7px;
+}
+
+.empty-preview p{
+    font-size:11px;
+    line-height:1.6;
+}
+
+/* MINI PORTFOLIO */
+
+.portfolio-preview{
+    width:100%;
+    border-radius:20px;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid var(--border);
+    animation:fadeIn .4s ease;
+}
+
+.preview-header{
+    text-align:center;
+    padding:28px 15px;
+    background:linear-gradient(135deg,#ff9fb6,#f7839f);
+    color:white;
+}
+
+.preview-header img{
+    width:82px;
+    height:82px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid white;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.preview-header h2{
+    margin-top:10px;
+    font-family:'Playfair Display',serif;
+    font-size:23px;
+}
+
+.preview-header p{
+    font-size:11px;
+    opacity:.9;
+    margin-top:4px;
+}
+
+.preview-body{
+    padding:18px;
+}
+
+.preview-section{
+    margin-bottom:18px;
+}
+
+.preview-section h3{
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.preview-section p{
+    font-size:11px;
+    color:#777;
+    line-height:1.7;
+}
+
+.preview-skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+.preview-skill{
+    background:#fff0f4;
+    color:#e96887;
+    padding:6px 9px;
+    border-radius:15px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.preview-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.preview-link{
+    text-decoration:none;
+    color:white;
+    background:#f7839f;
+    padding:7px 11px;
+    border-radius:15px;
+    font-size:9px;
+    font-weight:700;
+}
+
+/* ACTIONS */
+
+.actions{
+    display:none;
+    gap:9px;
+    margin-top:15px;
+}
+
+.action-btn{
+    flex:1;
+    border:0;
+    border-radius:13px;
+    padding:11px;
+    font-family:inherit;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.download{
+    background:var(--pink);
+    color:white;
+}
+
+.open{
+    background:#2e272a;
+    color:white;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    color:#a69299;
+    font-size:10px;
+    padding:5px 20px 25px;
+}
+
+.footer strong{
+    color:var(--pink-dark);
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%) translateY(80px);
+    background:#33272c;
+    color:white;
+    padding:11px 18px;
+    border-radius:30px;
+    font-size:11px;
+    opacity:0;
+    transition:.3s;
+    z-index:100;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+
+    body{
+        padding:12px 10px 30px;
+    }
+
+    .app{
+        border-radius:25px;
+    }
+
+    .header{
+        padding:32px 20px 25px;
+    }
+
+    h1{
+        font-size:33px;
+    }
+
+    .content{
+        grid-template-columns:1fr;
+        padding:0 12px 20px;
+    }
+
+    .panel{
+        padding:20px;
+        border-radius:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="app">
+
+<header class="header">
+
+<div class="logo">
+    <span class="logo-dot"></span>
+    MAKEMYPORTFOLIO
+</div>
+
+<h1>Create Your <span>Portfolio</span></h1>
+
+<p class="subtitle">
+    Build a beautiful personal portfolio in minutes.
+    Add your details, upload your photo and let the magic happen.
+</p>
+
+</header>
+
+
+<main class="content">
+
+<!-- FORM -->
+
+<section class="panel">
+
+<div class="panel-title">
+    <div class="panel-number">01</div>
+    <h2>Your Information</h2>
+</div>
+
+<p class="section-note">
+    Fill in the details you'd like to show on your portfolio.
+</p>
+
+
+<!-- PHOTO -->
+
+<div class="field">
+
+<label>Profile Photo</label>
+
+<label class="photo-upload" for="photoInput">
+
+<img id="photoPreview"
+     class="photo-preview"
+     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23ffe8ef'/%3E%3Ccircle cx='50' cy='40' r='18' fill='%23f7839f'/%3E%3Cpath d='M20 90c4-22 56-22 60 0' fill='%23f7839f'/%3E%3C/svg%3E"
+     alt="Profile preview">
+
+<div class="upload-text">
+    <strong>Choose a profile photo</strong>
+    <span>Tap here to select an image from your gallery</span>
+</div>
+
+</label>
+
+<input
+    type="file"
+    id="photoInput"
+    accept="image/*"
+>
+</div>
+
+
+<!-- NAME -->
+
+<div class="field">
+
+<label for="name">Full Name *</label>
+
+<input
+    id="name"
+    type="text"
+    placeholder="e.g. Shwetha YM"
+    maxlength="50"
+>
+</div>
+
+
+<!-- COLLEGE -->
+
+<div class="field">
+
+<label for="college">College / Tagline</label>
+
+<input
+    id="college"
+    type="text"
+    placeholder="e.g. ISE Student | RRCE Bangalore"
+    maxlength="100"
+>
+</div>
+
+
+<!-- ABOUT -->
+
+<div class="field">
+
+<label for="about">About You</label>
+
+<textarea
+    id="about"
+    placeholder="Tell people a little about yourself..."
+    maxlength="500"
+></textarea>
+
+</div>
+
+
+<!-- SKILLS -->
+
+<div class="field">
+
+<label>Skills</label>
+
+<div class="skills-input-row">
+
+<input
+    id="skillInput"
+    type="text"
+    placeholder="e.g. Python"
+    maxlength="25"
+>
+<button
+    type="button"
+    class="small-btn"
+    onclick="addSkill()"
+>
+    Add
+</button>
+
+</div>
+
+<div id="skillsList" class="skills-list"></div>
+
+</div>
+
+
+<!-- SOCIAL LINKS -->
+
+<div class="field">
+
+<label for="linkedin">LinkedIn</label>
+
+<input
+    id="linkedin"
+    type="url"
+    placeholder="https://linkedin.com/in/yourname"
+>
+
+</div>
+
+
+<div class="field">
+
+<label for="instagram">Instagram</label>
+
+<input
+    id="instagram"
+    type="url"
+    placeholder="https://instagram.com/yourname"
+>
+
+</div>
+
+
+<div class="field">
+
+<label for="github">GitHub</label>
+
+<input
+    id="github"
+    type="url"
+    placeholder="https://github.com/yourname"
+>
+
+</div>
+
+
+<div class="field">
+
+<label for="email">Email</label>
+
+<input
+    id="email"
+    type="email"
+    placeholder="yourname@email.com"
+>
+
+</div>
+
+
+<button
+    class="generate"
+    onclick="generatePortfolio()"
+>
+    Generate My Portfolio
+</button>
+
+</section>
+
+
+<!-- PREVIEW -->
+
+<section class="panel">
+
+<div class="panel-title">
+    <div class="panel-number">02</div>
+    <h2>Live Preview</h2>
+</div>
+
+<p class="section-note">
+    Your portfolio will appear here after you generate it.
+</p>
+
+
+<div id="previewArea" class="preview-wrapper">
+
+<div class="empty-preview">
+
+<div class="empty-circle">✦</div>
+
+<h3>Your portfolio is waiting</h3>
+
+<p>
+    Fill in your details and click<br>
+    "Generate My Portfolio".
+</p>
+
+</div>
+
+</div>
+
+
+<div id="actions" class="actions">
+
+<button
+    class="action-btn open"
+    onclick="openPortfolio()"
+>
+    Preview Full Site
+</button>
+
+<button
+    class="action-btn download"
+    onclick="downloadPortfolio()"
+>
+    Download HTML
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer class="footer">
+
+MakeMyPortfolio
+<span>•</span>
+Made with care by <strong>Shwetha</strong>
+
+</footer>
+
+</div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script>
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+let selectedPhoto = "";
+let skills = [];
+let generatedHTML = "";
+
+
+/* =========================================
+   PHOTO UPLOAD
+========================================= */
+
+document
+.getElementById("photoInput")
+.addEventListener("change", function(event){
+
+    const file = event.target.files[0];
+
+    if(!file){
+        return;
+    }
+
+    if(!file.type.startsWith("image/")){
+        showToast("Please choose an image file.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        selectedPhoto = e.target.result;
+
+        document
+        .getElementById("photoPreview")
+        .src = selectedPhoto;
+
+        showToast("Profile photo added.");
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* =========================================
+   SKILLS
+========================================= */
+
+document
+.getElementById("skillInput")
+.addEventListener("keydown", function(event){
+
+    if(event.key === "Enter"){
+        event.preventDefault();
+        addSkill();
+    }
+
+});
+
+
+function addSkill(){
+
+    const input =
+        document.getElementById("skillInput");
+
+    const value =
+        input.value.trim();
+
+    if(!value){
+        return;
+    }
+
+    if(skills.length >= 12){
+        showToast("You can add up to 12 skills.");
+        return;
+    }
+
+    if(skills.includes(value)){
+        showToast("That skill is already added.");
+        return;
+    }
+
+    skills.push(value);
+
+    input.value = "";
+
+    renderSkills();
+}
+
+
+function removeSkill(index){
+
+    skills.splice(index,1);
+
+    renderSkills();
+}
+
+
+function renderSkills(){
+
+    const container =
+        document.getElementById("skillsList");
+
+    container.innerHTML = "";
+
+    skills.forEach(function(skill,index){
+
+        const tag =
+            document.createElement("span");
+
+        tag.className = "skill-tag";
+
+        tag.innerHTML = `
+            ${escapeHTML(skill)}
+            <span
+                class="skill-remove"
+                onclick="removeSkill(${index})"
+            >
+                ×
+            </span>
+        `;
+
+        container.appendChild(tag);
+
+    });
+
+}
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function escapeHTML(value){
+
+    return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================
+   LINK CLEANING
+========================================= */
+
+function cleanURL(url){
+
+    if(!url){
+        return "";
+    }
+
+    url = url.trim();
+
+    if(!/^https?:\/\//i.test(url)){
+        url = "https://" + url;
+    }
+
+    return url;
+}
+
+
+/* =========================================
+   GENERATE PORTFOLIO
+========================================= */
+
+function generatePortfolio(){
+
+    const name =
+        document.getElementById("name")
+        .value.trim();
+
+    if(!name){
+
+        showToast("Please enter your name first.");
+
+        document.getElementById("name").focus();
+
+        return;
+    }
+
+
+    const college =
+        document.getElementById("college")
+        .value.trim()
+        || "Creative Student";
+
+
+    const about =
+        document.getElementById("about")
+        .value.trim()
+        || "I love learning, creating and building meaningful things.";
+
+
+    const linkedin =
+        cleanURL(
+            document.getElementById("linkedin").value
+        );
+
+
+    const instagram =
+        cleanURL(
+            document.getElementById("instagram").value
+        );
+
+
+    const github =
+        cleanURL(
+            document.getElementById("github").value
+        );
+
+
+    const email =
+        document.getElementById("email").value.trim();
+
+
+    const photo =
+        selectedPhoto ||
+        createDefaultAvatar(name);
+
+
+    const safeName =
+        escapeHTML(name);
+
+    const safeCollege =
+        escapeHTML(college);
+
+    const safeAbout =
+        escapeHTML(about);
+
+
+    /* DEFAULT SKILLS */
+
+    if(skills.length === 0){
+
+        skills = [
+            "C",
+            "Python",
+            "HTML",
+            "CSS"
+        ];
+
+        renderSkills();
+
+    }
+
+
+    /* PREVIEW SKILLS */
+
+    const skillsHTML =
+        skills.map(function(skill){
+
+            return `
+                <span class="preview-skill">
+                    ${escapeHTML(skill)}
+                </span>
+            `;
+
+        }).join("");
+
+
+    /* LINKS */
+
+    let linksHTML = "";
+
+    if(linkedin){
+
+        linksHTML += `
+            <a
+                class="preview-link"
+                href="${escapeHTML(linkedin)}"
+                target="_blank"
+            >
+                LinkedIn
+            </a>
+        `;
+    }
+
+
+    if(instagram){
+
+        linksHTML += `
+            <a
+                class="preview-link"
+                href="${escapeHTML(instagram)}"
+                target="_blank"
+            >
+                Instagram
+            </a>
+        `;
+    }
+
+
+    if(github){
+
+        linksHTML += `
+            <a
+                class="preview-link"
+                href="${escapeHTML(github)}"
+                target="_blank"
+            >
+                GitHub
+            </a>
+        `;
+    }
+
+
+    if(email){
+
+        linksHTML += `
+            <a
+                class="preview-link"
+                href="mailto:${escapeHTML(email)}"
+            >
+                Email
+            </a>
+        `;
+    }
+
+
+    /* PREVIEW */
+
+    document.getElementById("previewArea").innerHTML = `
+
+        <div class="portfolio-preview">
+
+            <div class="preview-header">
+
+                <img
+                    src="${photo}"
+                    alt="${safeName}"
+                >
+
+                <h2>${safeName}</h2>
+
+                <p>${safeCollege}</p>
+
+            </div>
+
+
+            <div class="preview-body">
+
+                <div class="preview-section">
+
+                    <h3>About Me</h3>
+
+                    <p>
+                        ${safeAbout}
+                    </p>
+
+                </div>
+
+
+                <div class="preview-section">
+
+                    <h3>Skills</h3>
+
+                    <div class="preview-skills">
+
+                        ${skillsHTML}
+
+                    </div>
+
+                </div>
+
+
+                ${
+                    linksHTML
+                    ?
+                    `
+                    <div class="preview-section">
+
+                        <h3>Connect</h3>
+
+                        <div class="preview-links">
+                            ${linksHTML}
+                        </div>
+
+                    </div>
+                    `
+                    :
+                    ""
+                }
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    /* =====================================
+       FULL PORTFOLIO HTML
+    ===================================== */
+
+    generatedHTML = createPortfolioHTML({
+
+        name:name,
+        college:college,
+        about:about,
+        skills:skills,
+        photo:photo,
+        linkedin:linkedin,
+        instagram:instagram,
+        github:github,
+        email:email
+
+    });
+
+
+    document.getElementById("actions").style.display = "flex";
+
+
+    showToast("Your portfolio is ready.");
+
+
+    document
+    .getElementById("previewArea")
+    .scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+}
+
+
+/* =========================================
+   CREATE PORTFOLIO HTML
+========================================= */
+
+function createPortfolioHTML(data){
+
+    const skillsHTML =
+        data.skills.map(function(skill){
+
+            return `
+                <span class="skill">
+                    ${escapeHTML(skill)}
+                </span>
+            `;
+
+        }).join("");
+
+
+    let links = "";
+
+
+    if(data.linkedin){
+
+        links += `
+            <a
+                href="${escapeHTML(data.linkedin)}"
+                target="_blank"
+            >
+                LinkedIn
+            </a>
+        `;
+    }
+
+
+    if(data.instagram){
+
+        links += `
+            <a
+                href="${escapeHTML(data.instagram)}"
+                target="_blank"
+            >
+                Instagram
+            </a>
+        `;
+    }
+
+
+    if(data.github){
+
+        links += `
+            <a
+                href="${escapeHTML(data.github)}"
+                target="_blank"
+            >
+                GitHub
+            </a>
+        `;
+    }
+
+
+    if(data.email){
+
+        links += `
+            <a
+                href="mailto:${escapeHTML(data.email)}"
+            >
+                Email
+            </a>
+        `;
+    }
+
+
+    return `<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>${escapeHTML(data.name)} | Portfolio</title>
+
+<link
+rel="preconnect"
+href="https://fonts.googleapis.com"
+>
+
+<link
+rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin
+>
+
+<link
+href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+rel="stylesheet"
+>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+
+    margin:0;
+
+    font-family:'DM Sans',sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff4f7,
+            #ffe1e9
+        );
+
+    color:#33272c;
+
+    min-height:100vh;
+
+}
+
+
+.hero{
+
+    text-align:center;
+
+    padding:70px 20px 55px;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f7839f,
+            #ff9fb6
+        );
+
+    border-radius:
+        0 0 45px 45px;
+
+}
+
+
+.hero img{
+
+    width:145px;
+
+    height:145px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:5px solid white;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.16);
+
+}
+
+
+.hero h1{
+
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-size:44px;
+
+    margin:20px 0 7px;
+
+}
+
+
+.hero p{
+
+    margin:0;
+
+    opacity:.9;
+
+    font-size:14px;
+
+}
+
+
+.container{
+
+    width:calc(100% - 30px);
+
+    max-width:700px;
+
+    margin:-20px auto 50px;
+
+}
+
+
+.card{
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:28px;
+
+    margin-bottom:18px;
+
+    box-shadow:
+        0 12px 35px rgba(190,91,119,.10);
+
+}
+
+
+.card h2{
+
+    font-family:
+        'Playfair Display',
+        serif;
+
+    margin-top:0;
+
+    color:#33272c;
+
+}
+
+
+.card p{
+
+    color:#74666c;
+
+    line-height:1.8;
+
+    font-size:14px;
+
+}
+
+
+.skills{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+}
+
+
+.skill{
+
+    background:#fff0f4;
+
+    color:#e96887;
+
+    border:1px solid #ffd1dc;
+
+    padding:8px 13px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+.links{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+}
+
+
+.links a{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f7839f,
+            #ff9fb6
+        );
+
+    padding:11px 17px;
+
+    border-radius:22px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    transition:.2s;
+
+}
+
+
+.links a:hover{
+
+    transform:translateY(-2px);
+
+}
+
+
+.footer{
+
+    text-align:center;
+
+    color:#ae9ca2;
+
+    font-size:11px;
+
+    padding:10px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="hero">
+
+<img
+src="${data.photo}"
+alt="${escapeHTML(data.name)}"
+>
+
+<h1>
+${escapeHTML(data.name)}
+</h1>
+
+<p>
+${escapeHTML(data.college)}
+</p>
+
+</header>
+
+
+<main class="container">
+
+
+<section class="card">
+
+<h2>
+About Me
+</h2>
+
+<p>
+${escapeHTML(data.about)}
+</p>
+
+</section>
+
+
+<section class="card">
+
+<h2>
+My Skills
+</h2>
+
+<div class="skills">
+
+${skillsHTML}
+
+</div>
+
+</section>
+
+
+${
+links
+?
+`
+<section class="card">
+
+<h2>
+Let's Connect
+</h2>
+
+<div class="links">
+
+${links}
+
+</div>
+
+</section>
+`
+:
+""
+}
+
+
+</main>
+
+
+<footer class="footer">
+
+Made with care using MakeMyPortfolio
+
+</footer>
+
+
+</body>
+
+</html>`;
+}
+
+
+/* =========================================
+   OPEN PORTFOLIO
+========================================= */
+
+function openPortfolio(){
+
+    if(!generatedHTML){
+
+        showToast("Generate your portfolio first.");
+
+        return;
+    }
+
+
+    const blob =
+        new Blob(
+            [generatedHTML],
+            {type:"text/html"}
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    window.open(url,"_blank");
+
+}
+
+
+/* =========================================
+   DOWNLOAD PORTFOLIO
+========================================= */
+
+function downloadPortfolio(){
+
+    if(!generatedHTML){
+
+        showToast("Generate your portfolio first.");
+
+        return;
+    }
+
+
+    const name =
+        document
+        .getElementById("name")
+        .value
+        .trim()
+        .replace(/[^a-z0-9]/gi,"_");
+
+
+    const blob =
+        new Blob(
+            [generatedHTML],
+            {type:"text/html"}
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href = url;
+
+    link.download =
+        (name || "MyPortfolio") +
+        "_Portfolio.html";
+
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+
+    showToast("Portfolio downloaded.");
+}
+
+
+/* =========================================
+   DEFAULT AVATAR
+========================================= */
+
+function createDefaultAvatar(name){
+
+    const first =
+        name
+        .trim()
+        .charAt(0)
+        .toUpperCase();
+
+
+    const svg = `
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="400"
+            height="400"
+        >
+
+            <rect
+                width="400"
+                height="400"
+                fill="#ffe8ef"
+            />
+
+            <circle
+                cx="200"
+                cy="150"
+                r="70"
+                fill="#f7839f"
+            />
+
+            <path
+                d="M70 390
+                   C80 250 320 250 330 390"
+                fill="#f7839f"
+            />
+
+            <text
+                x="200"
+                y="210"
+                text-anchor="middle"
+                font-family="Arial"
+                font-size="55"
+                fill="white"
+                font-weight="bold"
+            >
+                ${first}
+            </text>
+
+        </svg>
+    `;
+
+
+    return "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(svg);
+
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+
+    setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },2500);
+
+}
+
+</script>
+
+</body>
+</html>
